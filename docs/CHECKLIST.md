@@ -1,0 +1,22 @@
+# Development checklist & acceptance criteria
+
+- [x] User can register and log in (bcrypt, JWT, logout invalidation, reset flow)
+- [x] User can complete a professional profile (onboarding wizard + profile page)
+- [x] User can select a career goal (assessment → goal → roadmap)
+- [x] User can create and save a CV (8 templates, autosave, versions)
+- [x] User can download a CV as PDF and DOCX
+- [x] User can upload a CV (PDF/DOCX) and analyse it against a job description
+- [x] User can view and follow a career roadmap (10 roadmaps, statuses, milestones, weekly goals)
+- [x] User can track learning progress (lessons, quizzes, skill report)
+- [x] User can practise technical and HR questions (104 questions)
+- [x] User can complete mock interviews and receive rubric feedback + report + history
+- [x] User can attempt coding challenges (33, sandboxed)
+- [x] User can add and track job applications (Kanban, list, stats, reminders)
+- [x] User can create and publish a portfolio
+- [x] User can view career progress analytics (dashboard, readiness breakdown)
+- [x] Admins can manage platform content, users, reports and CSV imports
+- [x] User data is protected (ownership checks, isolation tests, RBAC, CSP, rate limits)
+- [x] Runs locally on Windows without paid services or GPU
+- [x] Critical automated tests pass (45 backend + 20 frontend)
+- [x] Sample data seeded; demo jobs clearly labelled
+- [x] Documentation: README (Windows commands), API, database, architecture, testing, troubleshooting

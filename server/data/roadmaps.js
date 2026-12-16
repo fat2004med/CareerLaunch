@@ -1,0 +1,103 @@
+// 10 structured career roadmaps (original content). Resources link to legitimate free learning sites.
+const R = {
+  mdnHtml: ['MDN – HTML basics', 'https://developer.mozilla.org/en-US/docs/Learn/HTML'],
+  mdnCss: ['MDN – CSS first steps', 'https://developer.mozilla.org/en-US/docs/Learn/CSS'],
+  jsInfo: ['The Modern JavaScript Tutorial', 'https://javascript.info/'],
+  mdnJs: ['MDN – JavaScript Guide', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide'],
+  react: ['react.dev – Learn React', 'https://react.dev/learn'],
+  node: ['Node.js – Learn', 'https://nodejs.org/en/learn'],
+  express: ['Express – Getting started', 'https://expressjs.com/en/starter/installing.html'],
+  mongo: ['MongoDB University (free)', 'https://learn.mongodb.com/'],
+  git: ['Pro Git book (free)', 'https://git-scm.com/book/en/v2'],
+  fcc: ['freeCodeCamp curriculum', 'https://www.freecodecamp.org/learn'],
+  odin: ['The Odin Project', 'https://www.theodinproject.com/'],
+  sqlbolt: ['SQLBolt interactive lessons', 'https://sqlbolt.com/'],
+  pyDocs: ['Python official tutorial', 'https://docs.python.org/3/tutorial/'],
+  py4e: ['Python for Everybody', 'https://www.py4e.com/'],
+  kaggle: ['Kaggle Learn', 'https://www.kaggle.com/learn'],
+  sklearn: ['scikit-learn user guide', 'https://scikit-learn.org/stable/user_guide.html'],
+  fastai: ['fast.ai Practical Deep Learning', 'https://course.fast.ai/'],
+  pandas: ['pandas – Getting started', 'https://pandas.pydata.org/docs/getting_started/index.html'],
+  khanStats: ['Khan Academy – Statistics & probability', 'https://www.khanacademy.org/math/statistics-probability'],
+  figma: ['Figma Learn', 'https://help.figma.com/hc/en-us/categories/360002051613'],
+  lawsUx: ['Laws of UX', 'https://lawsofux.com/'],
+  a11y: ['web.dev – Learn Accessibility', 'https://web.dev/learn/accessibility'],
+  owasp: ['OWASP Top 10', 'https://owasp.org/www-project-top-ten/'],
+  portswigger: ['PortSwigger Web Security Academy', 'https://portswigger.net/web-security'],
+  linuxJourney: ['Linux Journey', 'https://linuxjourney.com/'],
+  netAcad: ['Cisco Networking Academy – free courses', 'https://www.netacad.com/'],
+  cs50: ['Harvard CS50 (free)', 'https://cs50.harvard.edu/x/'],
+  selenium: ['Selenium documentation', 'https://www.selenium.dev/documentation/'],
+  cypress: ['Cypress docs', 'https://docs.cypress.io/'],
+  jest: ['Jest – Getting started', 'https://jestjs.io/docs/getting-started'],
+  tailwind: ['Tailwind CSS docs', 'https://tailwindcss.com/docs'],
+  webdev: ['web.dev – Learn CSS', 'https://web.dev/learn/css'],
+  docker: ['Docker – Get started', 'https://docs.docker.com/get-started/'],
+  msLearn: ['Microsoft Learn – free modules', 'https://learn.microsoft.com/en-us/training/'],
+  restTut: ['MDN – HTTP overview', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview'],
+  ts: ['TypeScript Handbook', 'https://www.typescriptlang.org/docs/handbook/intro.html'],
+  roadmapSh: ['roadmap.sh community roadmaps', 'https://roadmap.sh/'],
+  visualgo: ['VisuAlgo – visualising algorithms', 'https://visualgo.net/en'],
+  postgres: ['PostgreSQL tutorial (official docs)', 'https://www.postgresql.org/docs/current/tutorial.html'],
+};
+const res = (...keys) => keys.map((k) => ({ title: R[k][0], url: R[k][1] }));
+let n = 0;
+const t = (title, description, resources, exercises = [], weeks = 1, prerequisites = []) => ({ key: `t${++n}`, title, description, resources: res(...resources), exercises, estimatedWeeks: weeks, prerequisites });
+
+module.exports = [
+  { key: 'mern', title: 'MERN Stack Developer', description: 'From web fundamentals to deploying full-stack MongoDB, Express, React and Node.js applications.', stages: [
+    { title: 'Web Foundations', topics: [t('HTML5 & semantic markup', 'Structure pages with semantic elements, forms and accessibility basics.', ['mdnHtml', 'fcc'], ['Build a personal profile page using only semantic HTML']), t('CSS layout & responsive design', 'Box model, Flexbox, Grid, media queries and mobile-first design.', ['mdnCss', 'webdev'], ['Recreate a landing page layout that works on mobile and desktop'], 2), t('Git & GitHub', 'Commits, branches, pull requests and collaboration workflow.', ['git'], ['Push a project to GitHub with a README'])], projects: ['Responsive portfolio page'], assessment: 'Build and publish a responsive static site.' },
+    { title: 'JavaScript Core', topics: [t('JavaScript fundamentals', 'Variables, types, functions, arrays, objects and control flow.', ['jsInfo', 'mdnJs'], ['Solve 10 beginner array/string exercises'], 2, ['HTML5 & semantic markup']), t('DOM & events', 'Selecting elements, handling events and updating the page.', ['jsInfo'], ['Build a to-do list with add/delete/filter']), t('Asynchronous JavaScript', 'Callbacks, promises, async/await and fetch.', ['jsInfo', 'restTut'], ['Fetch and display data from a public API'])], projects: ['Weather or quiz app using fetch'], assessment: 'Complete 10 coding challenges in CareerLaunch.' },
+    { title: 'Frontend with React', topics: [t('React components & props', 'JSX, components, props and composition.', ['react'], ['Break a UI mockup into components'], 1, ['JavaScript fundamentals']), t('State, effects & hooks', 'useState, useEffect, custom hooks, lifting state.', ['react'], ['Build a searchable list with filters'], 2), t('Routing & forms', 'React Router, controlled forms and validation.', ['react'], ['Multi-page app with a validated sign-up form']), t('Tailwind CSS', 'Utility-first styling for fast, consistent UI.', ['tailwind'], ['Style a dashboard with Tailwind'])], projects: ['Movie or recipe browser SPA'], assessment: 'Deploy a React SPA consuming an API.' },
+    { title: 'Backend with Node & Express', topics: [t('Node.js basics', 'Modules, npm, file system and the event loop.', ['node'], ['Write a CLI script that reads and summarises a CSV']), t('Express & REST APIs', 'Routing, middleware, controllers, status codes and validation.', ['express', 'restTut'], ['Build a CRUD API for notes'], 2), t('Authentication & security', 'Password hashing, JWT, protected routes, CORS and rate limiting.', ['owasp'], ['Add register/login with JWT to your API'])], projects: ['REST API with auth'], assessment: 'API with tests for every endpoint.' },
+    { title: 'Database & Full Stack', topics: [t('MongoDB & Mongoose', 'Documents, schemas, relationships, indexes and queries.', ['mongo'], ['Model users, posts and comments'], 2), t('Connecting React to the API', 'Axios, auth tokens, loading and error states.', ['react'], ['Connect your React app to your API']), t('Testing & deployment', 'Unit/integration tests, environment variables and deployment.', ['jest', 'docker'], ['Write 10 tests and deploy to a free host'])], projects: ['Full-stack job tracker or blog'], assessment: 'Deployed MERN app with authentication and tests.' },
+  ], completionCriteria: ['Three portfolio projects on GitHub', 'One deployed full-stack app with auth', 'Can explain REST, React state and MongoDB schema design in an interview'] },
+  { key: 'frontend', title: 'Frontend Developer', description: 'Build accessible, responsive and fast user interfaces with modern JavaScript and React.', stages: [
+    { title: 'Foundations', topics: [t('Semantic HTML', 'Document structure, forms, tables and SEO basics.', ['mdnHtml']), t('Modern CSS', 'Flexbox, Grid, variables, responsive units.', ['mdnCss', 'webdev'], ['Clone two layouts from popular sites'], 2), t('Git workflow', 'Branching and pull requests.', ['git'])], projects: ['Responsive landing page'], assessment: 'Pixel-accurate responsive layout.' },
+    { title: 'JavaScript', topics: [t('Core JavaScript', 'Types, scope, closures, arrays and objects.', ['jsInfo'], [], 2), t('DOM, events & fetch', 'Interactive pages and API calls.', ['mdnJs'], ['Build an image gallery with search']), t('TypeScript basics', 'Types, interfaces and generics.', ['ts'])], projects: ['Interactive quiz app'], assessment: 'Solve 15 JS challenges.' },
+    { title: 'React & Ecosystem', topics: [t('React fundamentals', 'Components, props, state and hooks.', ['react'], [], 2), t('State management & routing', 'Context, reducers and React Router.', ['react']), t('Styling systems', 'Tailwind CSS and component libraries.', ['tailwind'])], projects: ['E-commerce product catalogue'], assessment: 'SPA with routing and global state.' },
+    { title: 'Quality & Performance', topics: [t('Accessibility', 'WCAG basics, keyboard navigation, ARIA.', ['a11y'], ['Audit a page with Lighthouse']), t('Testing UI', 'Jest/Vitest and React Testing Library.', ['jest']), t('Web performance', 'Code splitting, image optimisation, Core Web Vitals.', ['webdev'])], projects: ['Accessible dashboard with tests'], assessment: 'Lighthouse score above 90 on a real project.' },
+  ], completionCriteria: ['Portfolio with 3 polished UI projects', 'Accessibility and test coverage on one project'] },
+  { key: 'backend', title: 'Backend Developer', description: 'Design secure APIs, model data and run reliable services.', stages: [
+    { title: 'Programming & Tools', topics: [t('JavaScript/Node.js fundamentals', 'Language basics, modules and npm.', ['jsInfo', 'node'], [], 2), t('Git & command line', 'Version control and terminal basics.', ['git', 'linuxJourney']), t('HTTP & REST', 'Methods, status codes, headers and REST design.', ['restTut'])], projects: ['CLI tool in Node.js'], assessment: 'Explain the request/response cycle.' },
+    { title: 'APIs', topics: [t('Express framework', 'Routing, middleware, error handling.', ['express'], ['CRUD API with validation'], 2), t('Authentication', 'Hashing, sessions vs JWT, OAuth concepts.', ['owasp']), t('API testing', 'Supertest and Postman collections.', ['jest'])], projects: ['Library management API'], assessment: 'Tested API with auth.' },
+    { title: 'Databases', topics: [t('SQL fundamentals', 'SELECT, JOIN, GROUP BY, indexes.', ['sqlbolt', 'postgres'], ['Write 20 queries on a sample DB'], 2), t('MongoDB', 'Document modelling and aggregation.', ['mongo']), t('Database design', 'Normalisation, relationships and transactions.', ['postgres'])], projects: ['Schema for an online store'], assessment: 'Design and justify a schema.' },
+    { title: 'Production', topics: [t('Docker & deployment', 'Containers, environment config, CI.', ['docker']), t('Caching & performance', 'Redis concepts, pagination, query optimisation.', ['roadmapSh']), t('Security hardening', 'OWASP Top 10, rate limiting, secure headers.', ['owasp', 'portswigger'])], projects: ['Containerised API with CI'], assessment: 'Deployed API with monitoring and security checklist.' },
+  ], completionCriteria: ['Two documented, tested APIs', 'Comfortable with SQL and NoSQL'] },
+  { key: 'python', title: 'Python Developer', description: 'Write clean Python, build web services and automate tasks.', stages: [
+    { title: 'Python Basics', topics: [t('Syntax & data types', 'Variables, strings, lists, dicts, control flow.', ['pyDocs', 'py4e'], [], 2), t('Functions & modules', 'Functions, scope, packages and virtual environments.', ['pyDocs']), t('Files & errors', 'File I/O, exceptions and context managers.', ['pyDocs'])], projects: ['Expense tracker CLI'], assessment: 'Solve 15 Python exercises.' },
+    { title: 'Intermediate Python', topics: [t('OOP in Python', 'Classes, inheritance, dunder methods.', ['pyDocs']), t('Testing with pytest', 'Unit tests and fixtures.', ['pyDocs']), t('Working with APIs', 'requests, JSON and authentication.', ['py4e'])], projects: ['API data collector'], assessment: 'Project with 80% test coverage.' },
+    { title: 'Web & Data', topics: [t('Django or Flask', 'Routing, templates, ORM.', ['fcc'], [], 2), t('SQL with Python', 'SQLite/PostgreSQL and ORMs.', ['sqlbolt']), t('Automation scripts', 'Scheduling and file automation.', ['py4e'])], projects: ['Blog or task manager web app'], assessment: 'Deployed Python web app.' },
+  ], completionCriteria: ['Two Python projects on GitHub', 'Understands OOP and testing'] },
+  { key: 'data-analyst', title: 'Data Analyst', description: 'Clean, analyse and visualise data to support decisions.', stages: [
+    { title: 'Spreadsheets & Statistics', topics: [t('Excel essentials', 'Formulas, lookups, pivot tables and charts.', ['msLearn'], ['Build a pivot-table sales report'], 2), t('Descriptive statistics', 'Mean, median, variance, distributions.', ['khanStats'], [], 2)], projects: ['Sales analysis workbook'], assessment: 'Explain insights from a dataset.' },
+    { title: 'SQL', topics: [t('SQL querying', 'Filtering, joins, aggregation, window functions.', ['sqlbolt', 'kaggle'], ['Answer 25 business questions with SQL'], 2)], projects: ['SQL case study'], assessment: 'Complete a multi-table SQL case study.' },
+    { title: 'Python for Analysis', topics: [t('Python & pandas', 'DataFrames, cleaning, grouping and merging.', ['pandas', 'kaggle'], [], 2), t('Data visualisation', 'Matplotlib/Seaborn charts and storytelling.', ['kaggle'])], projects: ['Exploratory analysis notebook'], assessment: 'Notebook with clear findings.' },
+    { title: 'BI & Communication', topics: [t('Power BI / dashboards', 'Data models, measures and interactive dashboards.', ['msLearn'], ['Build a KPI dashboard'], 2), t('Presenting insights', 'Turning analysis into recommendations.', ['khanStats'])], projects: ['Interactive dashboard'], assessment: 'Present a dashboard to a peer.' },
+  ], completionCriteria: ['Portfolio with 3 analyses (Excel, SQL, Python)', 'One published dashboard'] },
+  { key: 'data-scientist', title: 'Data Scientist', description: 'Combine statistics, programming and machine learning to solve problems with data.', stages: [
+    { title: 'Math & Programming', topics: [t('Python & NumPy', 'Arrays, vectorisation and scientific Python.', ['pyDocs', 'kaggle'], [], 2), t('Probability & statistics', 'Distributions, hypothesis testing, confidence intervals.', ['khanStats'], [], 3), t('Linear algebra essentials', 'Vectors, matrices and their use in ML.', ['khanStats'])], projects: ['Statistical analysis of a public dataset'], assessment: 'Explain a hypothesis test result.' },
+    { title: 'Data Handling', topics: [t('pandas & data cleaning', 'Missing values, outliers, feature engineering.', ['pandas']), t('SQL for data science', 'Extracting and aggregating data.', ['sqlbolt'])], projects: ['Cleaned dataset with documentation'], assessment: 'Reproducible cleaning pipeline.' },
+    { title: 'Machine Learning', topics: [t('Supervised learning', 'Regression, classification, train/test split.', ['sklearn', 'kaggle'], [], 3), t('Model evaluation', 'Cross-validation, metrics, overfitting.', ['sklearn']), t('Unsupervised learning', 'Clustering and dimensionality reduction.', ['sklearn'])], projects: ['End-to-end prediction project'], assessment: 'Kaggle-style project with evaluation report.' },
+  ], completionCriteria: ['Two end-to-end ML projects', 'Can explain bias-variance and evaluation metrics'] },
+  { key: 'ml-engineer', title: 'Machine Learning Engineer', description: 'Train, deploy and maintain ML models in production.', stages: [
+    { title: 'Foundations', topics: [t('Python engineering', 'Clean code, packaging, testing.', ['pyDocs'], [], 2), t('ML fundamentals', 'Core algorithms and evaluation.', ['sklearn', 'kaggle'], [], 3)], projects: ['Tested ML package'], assessment: 'Code review of your ML package.' },
+    { title: 'Deep Learning', topics: [t('Neural networks', 'Backpropagation, activation functions, optimisers.', ['fastai'], [], 3), t('CV & NLP basics', 'CNNs, transformers at a conceptual level.', ['fastai'], [], 2)], projects: ['Image or text classifier'], assessment: 'Model with documented experiments.' },
+    { title: 'MLOps', topics: [t('Serving models', 'REST APIs for inference with FastAPI/Flask.', ['docker']), t('Containers & pipelines', 'Docker, CI, data/version tracking.', ['docker', 'roadmapSh']), t('Monitoring', 'Drift, logging and retraining strategy.', ['roadmapSh'])], projects: ['Deployed inference API'], assessment: 'Containerised model API with tests.' },
+  ], completionCriteria: ['One deployed model API', 'Experiment tracking on a deep-learning project'] },
+  { key: 'uiux', title: 'UI/UX Designer', description: 'Research users and design usable, attractive digital products.', stages: [
+    { title: 'Design Foundations', topics: [t('Design principles', 'Hierarchy, contrast, alignment, typography, colour.', ['lawsUx']), t('Figma basics', 'Frames, auto layout, components.', ['figma'], ['Recreate 3 app screens in Figma'], 2)], projects: ['Redesign a familiar app screen'], assessment: 'Peer critique of your redesign.' },
+    { title: 'UX Process', topics: [t('User research', 'Interviews, personas, journey maps.', ['lawsUx'], [], 2), t('Wireframing & prototyping', 'Low/high-fidelity flows and interactive prototypes.', ['figma'], [], 2), t('Usability testing', 'Planning tests and synthesising findings.', ['lawsUx'])], projects: ['Case study: research to prototype'], assessment: 'Usability test with 5 participants.' },
+    { title: 'Professional Practice', topics: [t('Accessibility', 'Inclusive design and contrast.', ['a11y']), t('Design systems', 'Tokens, components and documentation.', ['figma']), t('Handoff & HTML/CSS basics', 'Working with developers.', ['mdnHtml', 'mdnCss'])], projects: ['Mini design system'], assessment: 'Portfolio with 3 case studies.' },
+  ], completionCriteria: ['Three case studies showing process', 'Accessible design system sample'] },
+  { key: 'cybersecurity', title: 'Cybersecurity Analyst', description: 'Defend systems by understanding networks, threats and incident response.', stages: [
+    { title: 'IT Foundations', topics: [t('Computer networks', 'OSI/TCP-IP, DNS, HTTP, ports and protocols.', ['netAcad'], [], 3), t('Linux & command line', 'Files, permissions, processes, logs.', ['linuxJourney'], [], 2), t('Operating system security', 'Users, permissions, patching.', ['cs50'])], projects: ['Home lab with virtual machines'], assessment: 'Explain how a web request travels over the network.' },
+    { title: 'Security Concepts', topics: [t('Threats & vulnerabilities', 'CIA triad, common attacks, OWASP Top 10.', ['owasp'], [], 2), t('Web security practice', 'Hands-on labs for common web vulnerabilities in a legal environment.', ['portswigger'], [], 2), t('Cryptography basics', 'Hashing, symmetric vs asymmetric encryption, TLS.', ['cs50'])], projects: ['Write-ups of 10 practice labs'], assessment: 'Explain mitigations for the OWASP Top 10.' },
+    { title: 'Operations', topics: [t('Logging & SIEM', 'Collecting and analysing logs, alert triage.', ['roadmapSh']), t('Incident response', 'Preparation, detection, containment, recovery.', ['roadmapSh']), t('Security scripting', 'Python for automation and log parsing.', ['py4e'])], projects: ['Incident response playbook'], assessment: 'Mock incident tabletop exercise.' },
+  ], completionCriteria: ['Documented home lab', 'Lab write-ups demonstrating defensive skills (only on systems you are authorised to test)'] },
+  { key: 'qa', title: 'QA Engineer', description: 'Plan, execute and automate tests to ensure software quality.', stages: [
+    { title: 'Testing Fundamentals', topics: [t('SDLC & testing types', 'Functional, regression, smoke, UAT, test levels.', ['roadmapSh']), t('Test cases & bug reports', 'Writing clear test cases and actionable bug reports.', ['roadmapSh'], ['Write 20 test cases for a login page']), t('Agile & Jira', 'Sprints, stories and defect workflows.', ['roadmapSh'])], projects: ['Test plan for a web app'], assessment: 'Peer review of test plan.' },
+    { title: 'Technical Skills', topics: [t('JavaScript basics for testers', 'Variables, functions, async.', ['jsInfo'], [], 2), t('SQL for testers', 'Validating data with queries.', ['sqlbolt']), t('API testing', 'Postman, status codes and assertions.', ['restTut'])], projects: ['API test collection'], assessment: 'Automated API tests.' },
+    { title: 'Automation', topics: [t('Selenium WebDriver', 'Locators, waits, page objects.', ['selenium'], [], 2), t('Cypress', 'End-to-end testing for modern apps.', ['cypress'], [], 2), t('CI integration', 'Running tests in pipelines.', ['docker'])], projects: ['E2E suite for a demo site'], assessment: 'Automation suite running in CI.' },
+  ], completionCriteria: ['Manual test artefacts in portfolio', 'Automation suite on GitHub'] },
+];

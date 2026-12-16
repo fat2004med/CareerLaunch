@@ -1,0 +1,44 @@
+{
+  "name": "careerlaunch-server",
+  "version": "1.0.0",
+  "description": "CareerLaunch API (Express + MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:memory-db": "node scripts/memoryDb.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "docx": "^9.16.2",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.13.1",
+    "mongoose": "^8.24.14",
+    "morgan": "^1.12.1",
+    "multer": "^1.4.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "bson": "^6.10.4",
+    "mingo": "^7.2.8",
+    "mongodb-memory-server": "^10.4.3",
+    "supertest": "^7.3.2",
+    "vitest": "^2.1.9"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18.18"
+  }
+}
